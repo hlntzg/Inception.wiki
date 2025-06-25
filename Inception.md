@@ -45,7 +45,7 @@ docker volume inspect <volume_name>
 # Path must include /home/<login>/data/
 ```
 
-###  Check Entrypoint Process (PID 1)
+###  Check Entrypoint Process (PID 1), this verify the correct usage of Docker daemon:
 ```bash
 docker exec -it <container_name> ps aux
 # PID 1 must NOT be bash, sh, sleep, tail -f, etc.
