@@ -166,9 +166,13 @@ mysql -h mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"
 ###  Access MariaDB
 ```bash
 docker exec -it mariadb sh
-mysql -u root -p   # blank password must fail!
+mariadb -u root -p   # blank password must fail!
 ```
 
+```bash
+mariadb -u dbuser -p$DB_USER_PWD -h127.0.0.1
+mariadb -u dbroot -p$DB_ROOT_PWD -h127.0.0.1
+```
 ###  SQL Checks
 ```sql
 SHOW DATABASES;
