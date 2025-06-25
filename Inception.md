@@ -90,9 +90,32 @@ docker network inspect <network_name>
 ###  NGINX Running & Secure
 ```bash
 docker-compose ps nginx
+```
+```bash
 docker exec -it nginx netstat -tlnp
+```bash
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.11:41851        0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:443             0.0.0.0:*               LISTEN      
+tcp        0      0 :::443                  :::*                    LISTEN      
+udp        0      0 127.0.0.11:60791        0.0.0.0:*           
+```
+- NGINX container is listening on port 80 inside the container.
+- Port 80 is not exposed to the host, so can't be access from outside.
+- From `docker compose ps`: No mapping for port 80, only 443 (HTTPS) is exposed!
+``` bash
 docker inspect nginx | grep '"HostPort": "443"'
 ```
+This is used to check whether port 443 is mapped from the container to the host.
+- `docker inspect nginx`: Shows detailed JSON info about the nginx container.
+- `grep '"HostPort": "443"'`: Filters out the part showing that port 443 is published to the host.
+
+```bash
+docker inspect nginx | grep '"HostPort": "80"'
+```
+[!] If you don’t get any output, that means port 80 is NOT mapped.
 
 ###  Test TLS Access
 ```bash
