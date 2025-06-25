@@ -94,6 +94,7 @@ docker-compose ps nginx
 ```
 ```bash
 docker exec -it nginx netstat -tlnp
+```
 ```bash
 Active Internet connections (only servers)
 Proto Recv-Q Send-Q Local Address           Foreign Address         State       
