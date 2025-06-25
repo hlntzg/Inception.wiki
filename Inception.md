@@ -124,9 +124,20 @@ docker inspect nginx | grep '"HostPort": "80"'
 curl -k http://<login>.42.fr       # should FAIL
 curl -k https://<login>.42.fr      # should return HTML
 curl -v https://<login>.42.fr      # shows TLS version info
-# Optionally:
+```
+- DNS works: hutzig.42.fr resolves to 127.0.0.1
+- Connection works: curl connects to port 443
+- TLS works: Handshake completes
+- SSL error: `SSL certificate problem: self-signed certificate`. This is expected because we're using a self-signed SSL certificate, not one trusted by default system Certificate Authorities (CAs).
+
+Optionally:
+```bash
 openssl s_client -connect <login>.42.fr:443
 ```
+- Shows valid certificate format and TLS setup.
+- `verify error:num=18:self-signed certificate`:  normal for self-signed certs.
+- The certificate subject/issuer is: `CN=hutzig.42.fr`
+So everything on the NGINX + TLS side is functioning — the error is only about trust, not connection or configuration.
 
 ---
 
