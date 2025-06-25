@@ -169,6 +169,33 @@ docker exec -it wordpress sh
 mariadb -h mariadb -u"$DB_USER" -p"$DB_USER_PWD" "$DB_NAME"
 ```
 
+```bash
+/var/www/html # mariadb -h mariadb -u"$DB_USER" -p"$DB_USER_PWD" "$DB_NAME"
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 7
+Server version: 11.4.5-MariaDB-log Alpine Linux
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [dbwordpress]> 
+```
+This means that WordPress container has successfully connected to the MariaDB container using the correct:
+- `Host`: mariadb (Docker service name)
+- `User`: $DB_USER (i.e., dbuser)
+- `Password`: $DB_USER_PWD (i.e., dbuserpassword)
+- `Database`: $DB_NAME (i.e., dbwordpress)
+
+This confirms:
+- Networking is correctly configured in Docker (your containers can talk to each other).
+- The database exists (dbwordpress).
+- The user has privileges on it.
+- The credentials from .env are properly used inside the WordPress container.
+
 ---
 
 ##  7. MariaDB
