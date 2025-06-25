@@ -63,7 +63,8 @@ Verifying that PID 1 inside each container is the main service process, not just
 ###  Verify Custom Network
 ```bash
 docker network ls
-
+```
+```bash
 NETWORK ID     NAME        DRIVER    SCOPE
 acfd2322adcf   bridge      bridge    local
 3f609e8f9f47   host        host      local
