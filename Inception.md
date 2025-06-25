@@ -45,11 +45,16 @@ docker volume inspect <volume_name>
 # Path must include /home/<login>/data/
 ```
 
-###  Check Entrypoint Process (PID 1), this verify the correct usage of Docker daemon:
+###  Check Entrypoint Process (PID 1) - correct usage of Docker daemon:
 ```bash
 docker exec -it <container_name> ps aux
 # PID 1 must NOT be bash, sh, sleep, tail -f, etc.
 ```
+What should be checked:
+Verifying that PID 1 inside each container is the main service process, not just a placeholder like bash, sh, sleep, or tail -f. This ensures:
+- The container is running as designed.
+- Docker’s signal handling (e.g. for shutdown) works correctly.
+- It aligns with production-grade containerization practices.
 
 ---
 
