@@ -139,6 +139,10 @@ openssl s_client -connect <login>.42.fr:443
 - The certificate subject/issuer is: `CN=hutzig.42.fr`
 So everything on the NGINX + TLS side is functioning — the error is only about trust, not connection or configuration.
 
+```bash
+docker exec -it nginx sh
+openssl s_client -connect <login>.42.fr:443
+```
 ---
 
 ##  6. WordPress
