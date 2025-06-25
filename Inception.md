@@ -56,21 +56,6 @@ Verifying that PID 1 inside each container is the main service process, not just
 - Docker’s signal handling (e.g. for shutdown) works correctly.
 - It aligns with production-grade containerization practices.
 
-###  Check for DB settings from WordPress container:
-```bash
-docker exec -it wordpress sh
-cat wp-config.php | grep DB_
-```
-```bash
-/var/www/html # cat wp-config.php | grep DB_
-define( 'DB_NAME', 'dbwordpress' );
-define( 'DB_USER', 'dbuser' );
-define( 'DB_PASSWORD', 'dbuserpassword' );
-define( 'DB_HOST', 'mariadb' );
-define( 'DB_CHARSET', 'utf8' );
-define( 'DB_COLLATE', '' );
-```
-
 ---
 
 ##  4. Docker Network
@@ -182,6 +167,21 @@ This confirms that PHP-FPM is running correctly in your WordPress container:
 ```bash
 docker exec -it wordpress sh
 mariadb -h mariadb -u"$DB_USER" -p"$DB_USER_PWD" "$DB_NAME"
+```
+
+###  Check for DB settings from WordPress container:
+```bash
+docker exec -it wordpress sh
+cat wp-config.php | grep DB_
+```
+```bash
+/var/www/html # cat wp-config.php | grep DB_
+define( 'DB_NAME', 'dbwordpress' );
+define( 'DB_USER', 'dbuser' );
+define( 'DB_PASSWORD', 'dbuserpassword' );
+define( 'DB_HOST', 'mariadb' );
+define( 'DB_CHARSET', 'utf8' );
+define( 'DB_COLLATE', '' );
 ```
 
 ```bash
