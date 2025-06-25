@@ -153,10 +153,20 @@ So everything on the NGINX + TLS side is functioning — the error is only about
 docker exec -it wordpress ps aux | grep php-fpm
 ```
 
+```bash
+    1 root      0:00 {php-fpm83} php-fpm: master process (/etc/php83/php-fpm.co
+    9 www-data  0:00 {php-fpm83} php-fpm: pool www
+   10 www-data  0:00 {php-fpm83} php-fpm: pool www
+
+```
+This confirms that PHP-FPM is running correctly in your WordPress container:
+- `php-fpm`: master process is active (PID 1)
+- Worker processes (php-fpm: pool www) are running under www-data
+
 ###  DB Connectivity from WordPress
 ```bash
 docker exec -it wordpress sh
-mysql -h mariadb -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"
+mariadb -h mariadb -u"$DB_USER" -p"$DB_USER_PWD" "$DB_NAME"
 ```
 
 ---
