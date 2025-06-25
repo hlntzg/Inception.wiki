@@ -63,8 +63,24 @@ Verifying that PID 1 inside each container is the main service process, not just
 ###  Verify Custom Network
 ```bash
 docker network ls
+
+NETWORK ID     NAME        DRIVER    SCOPE
+acfd2322adcf   bridge      bridge    local
+3f609e8f9f47   host        host      local
+c849982a6bba   inception   bridge    local
+0d6086677eba   none        null      local
+```
+- The inception network exists.
+- It is listed, so it is visible.
+- It uses the bridge driver, which is common for custom networks.
+```bash
 docker network inspect <network_name>
 ```
+- "Name": "inception" → It's a named, non-default network (so custom).
+- "Driver": "bridge" → Typical for user-defined networks (not the default bridge).
+- "Containers" includes your nginx, mariadb, and wordpress → They're all attached to this network.
+- "Subnet": "172.18.0.0/16" → Docker assigned a subnet to it, separate from the default.
+- "com.docker.compose.network": "inception" → Indicates it was created via Docker Compose.
 
 ---
 
