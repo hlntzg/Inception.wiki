@@ -260,9 +260,9 @@ Docker is a tool designed to allow you to build, deploy and run applications in 
 - Docker Compose helps when you need multiple containers (e.g., a web app + a database).
 
 #### A Docker Compose has 3 important parts, which are:
-- Services: A service is a unit of work in Docker Compose, it has a name, and it defines container images, a set of environment variables, and a set of ports that are exposed to the host machine. When you run docker-compose up, Docker will create a new container for each service in your Compose file.
-- Networks: A network is a way for containers to communicate with each other. When you create a network in your Compose file, Docker will create a new network that all the other containers in your Compose file will be connected to. This allows containers to communicate with each other without even knowing the IP of each other, just by the name.
-- Volumes: A volume is a way to store data that is shared between containers. When you create a volume in your Compose file, Docker will create a new volume (a folder in another way) that all the containers have access to. This allows you to share data between the containers without having to copy-paste each and every time you want that data.
+- Services: Define and run containers. Each service has a name, image, environment variables, and exposed ports. Running `docker-compose up` creates a container for each service.
+- Networks: Enable communication between containers. Containers on the same network can reach each other by name, without needing IP addresses.
+- Volumes: Provide shared, persistent storage between containers. Containers can access the same volume to share data without manual copying.
 
 #### Docker and Docker Compose are useful for several reasons:
 - Consistency Across Environments: With Docker, your app runs exactly the same way on your local machine, in a test environment, or in production. This eliminates the "it works on my machine" problem.
