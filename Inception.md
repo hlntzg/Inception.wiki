@@ -251,11 +251,15 @@ make
 
 ##  9. Important concepts
 
+###  Docker
+Docker is a tool designed to allow you to build, deploy and run applications in an isolated and consistent manner across different machines and operating systems. This process is done using CONTAINERS. which are lightweight virtualized environments that package all the dependencies and code an application needs to run into a single text file, which can run the same way on any machine.
+
 ###  How Docker Compose Works
 - `docker-compose.yml` defines services, volumes, networks. Docker Compose automates container build, configuration, and startup as a multi-container application.
 - Docker lets you package an app and its dependencies into a container, so it runs the same anywhere. You create a Dockerfile, build an image, and run it as a container.
 - Docker Compose helps when you need multiple containers (e.g., a web app + a database).
-### A Docker Compose has 3 important parts, which are:
+
+#### A Docker Compose has 3 important parts, which are:
 - Services: A service is a unit of work in Docker Compose, it has a name, and it defines container images, a set of environment variables, and a set of ports that are exposed to the host machine. When you run docker-compose up, Docker will create a new container for each service in your Compose file.
 - Networks: A network is a way for containers to communicate with each other. When you create a network in your Compose file, Docker will create a new network that all the other containers in your Compose file will be connected to. This allows containers to communicate with each other without even knowing the IP of each other, just by the name.
 - Volumes: A volume is a way to store data that is shared between containers. When you create a volume in your Compose file, Docker will create a new volume (a folder in another way) that all the containers have access to. This allows you to share data between the containers without having to copy-paste each and every time you want that data.
