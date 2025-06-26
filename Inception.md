@@ -252,42 +252,84 @@ make
 ##  9. Important concepts
 
 ###  Docker
-Docker is a tool designed to allow you to build, deploy and run applications in an isolated and consistent manner across different machines and operating systems. This process is done using CONTAINERS. which are lightweight virtualized environments that package all the dependencies and code an application needs to run into a single text file, which can run the same way on any machine.
+Docker is a _tool_ for building, deploying, and running applications consistently across different systems using containers—lightweight, isolated environments that package all necessary code and dependencies to ensure uniform behavior across machines.
 
-###  How Docker Compose Works
+###  Docker Compose
+- Docker lets you package an app and its dependencies into a container, so it runs the same anywhere. You create a `Dockerfile`, build an image, and run it as a container. `Docker Compose` helps when you need multiple containers (e.g., a web app + a database).
 - `docker-compose.yml` defines services, volumes, networks. Docker Compose automates container build, configuration, and startup as a multi-container application.
-- Docker lets you package an app and its dependencies into a container, so it runs the same anywhere. You create a Dockerfile, build an image, and run it as a container.
-- Docker Compose helps when you need multiple containers (e.g., a web app + a database).
 
 #### A Docker Compose has 3 important parts, which are:
 - Services: Define and run containers. Each service has a name, image, environment variables, and exposed ports. Running `docker-compose up` creates a container for each service.
 - Networks: Enable communication between containers. Containers on the same network can reach each other by name, without needing IP addresses.
 - Volumes: Provide shared, persistent storage between containers. Containers can access the same volume to share data without manual copying.
 
+Here's an example of a Docker Compose:
+```bash
+version: '3'
+
+# All the services that you will work with should be declared under the SERVICES section!
+services:
+
+  # Name of the first service (for example nginx)
+  nginx:
+  
+    # The hostname of the service (will be the same as the service name!)
+    hostname: nginx
+    
+    # Where the service exists (path) so you can build it
+    build:
+      context: ./requirements/nginx
+      dockerfile: Dockerfile
+      
+    # Restart to always keep the service restarting in case of any unexpected errors causing it to go down
+    restart: always
+    
+    # This line explains itself!!!
+    depends_on:
+      - wordpress
+      
+    # The ports that will be exposed and you will work with
+    ports:
+      - 443:443
+      
+    # The volumes that you will be mounted when the container gets built
+    volumes:
+      - wordpress:/var/www/html
+      
+    # The networks that the container will connect and communicate with the other containers
+    networks:
+      - web
+```
+
 #### Docker and Docker Compose are useful for several reasons:
-- Consistency Across Environments: With Docker, your app runs exactly the same way on your local machine, in a test environment, or in production. This eliminates the "it works on my machine" problem.
-Isolation: Containers are isolated from each other and the host system. This makes it easy to run different apps (or versions of the same app) on the same machine without conflict.
-- Efficiency: Containers are lightweight and use fewer resources than traditional virtual machines. You can run more applications on the same hardware.
-- Easy Setup: Docker makes it simple to set up complex apps (with databases, web servers, etc.) because you can define everything in a Dockerfile or docker-compose.yml file. You just build and run, and everything works as defined.
-- Portability: Docker containers can run anywhere — on your laptop, on a cloud server, or in a data center — because Docker ensures everything your app needs is bundled together.
-- Scaling: Docker Compose helps when you need to run multiple services (like a web server, database, etc.) together. You can easily scale services by running more containers of the same type.
-- Version Control: With Docker images, you can specify exact versions of libraries and tools, so you have more control over your app’s dependencies.
+- Consistency: Apps run the same across all environments, eliminating "it works on my machine" issues.
+- Isolation: Containers run independently, preventing conflicts between apps or versions.
+- Efficiency: Lightweight and faster than virtual machines, enabling better resource usage (run more applications on the same hardware).
+- Easy Setup: Define complex setups in code (`Dockerfile`, `docker-compose.yml`) for quick deployment.
+- Portability: Containers can run anywhere, making them ideal for local, cloud, etc.
+- Scaling: Easily run and scale multiple services using Docker Compose by running more containers of the same type.
+- Version Control: Lock in specific tool and library versions for reliable, reproducible builds.
 
 ###  Image vs Container
 - **Image** = static template (snapshot of a filesystem + config)
 - **Container** = running instance of an image
-- Docker image without Docker Compose: It’s a standalone image meant to run a single container. You run it with the docker run command, specifying ports, volumes, and other settings manually.
-- Docker image with Docker Compose: It’s part of a setup described in a docker-compose.yml file, where multiple services (containers) are defined. Docker Compose handles the configuration, networking, and orchestration of multiple containers, so you don't need to manually configure and run each container individually.
+- _Docker image without Docker Compose_: It’s a standalone image meant to run a single container. You run it with the `docker run` command, specifying ports, volumes, and other settings manually.
+- _Docker image with Docker Compose_: It’s part of a setup described in a `docker-compose.yml` file, where multiple services (containers) are defined. In Docker Compose there is no need to manually configure and run each container individually.
 
 ###  Docker vs Virtual Machine
-- Docker uses OS-level virtualization, sharing the host kernel. Lighter, faster, and more resource-efficient than full VMs, which emulate hardware and run full guest OS.
-- Resource Efficiency: Docker containers share the host OS kernel, making them much more lightweight than VMs, which require separate OS instances. This results in less overhead and better resource utilization.
-- Faster Start-Up: Containers start almost instantly because they don’t need to boot up an entire operating system like VMs. This makes Docker containers much faster to deploy.
-- Portability: Docker containers package everything needed to run an application, including dependencies and libraries. This makes it easy to move applications across different environments (dev, test, production) without compatibility issues.
-- Consistency: Docker ensures the same environment everywhere, whether it’s on a local machine, in the cloud, or across different teams. This eliminates "works on my machine" problems.
-- Scalability: Docker containers are easier to scale up or down compared to VMs. This is particularly useful for applications that require quick scaling, like microservices.
-- Smaller Footprint: Since containers share the host OS, they consume less disk space than VMs, which need to store a complete OS image for each virtual machine.
-- Simplified Maintenance: Docker's lightweight and fast nature make it easier to update and maintain applications. Containers can be quickly replaced or updated without affecting the whole system, unlike VMs.
+Containers and Virtual machines have similar resource isolation and allocation benefits but function differently because containers virtualize the operating system instead of the hardware. __Containers are more portable and efficient__.
+
+| **Aspect**              | **Docker (Containers)**                                                                 | **Virtual Machines (VMs)**                                                        |
+|------------------------|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| **Virtualization Type** | OS-level virtualization, sharing host OS kernel                                        | Hardware-level virtualization, with each VM running its own full guest OS         |
+| **Resource Efficiency** | Lightweight, lower overhead, shares host resources                                     | Higher overhead, each VM requires its own OS and resources                        |
+| **Startup Time**        | Starts in seconds (or less), no OS boot required                                       | Slower startup due to OS boot time                                                |
+| **Portability**         | Highly portable across environments (dev, test, prod)                                  | Less portable due to OS and hardware dependencies                                 |
+| **Consistency**         | Same environment across all stages, eliminating "works on my machine" issues           | More variation between environments; greater risk of inconsistency                |
+| **Scalability**         | Easy to scale up/down rapidly (ideal for microservices and cloud-native workloads)     | Slower to scale; resource-intensive                                               |
+| **Disk Footprint**      | Smaller size; shares OS and layers between containers                                  | Larger size; each VM needs a full OS image                                        |
+| **Maintenance**         | Easier to update/replace containers without affecting the system                       | More complex updates; entire VMs may need patching or rebooting                   |
+
 
 ###  Docker Network and Volume Purpose
 - **Network**: allows isolated containers to communicate.
