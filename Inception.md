@@ -330,10 +330,8 @@ Containers and Virtual machines have similar resource isolation and allocation b
 
 
 ###  Docker Network and Volume Purpose
-- **Network**: allows isolated containers to communicate.
+- **Network**: allows isolated containers (MariaDB, WordPress, Nginx) to communicate.
 - **Volume**: stores persistent data outside container lifecycle (e.g., database files, uploads).
-Networks (Communication Between Containers):
-- network → Allows the different containers (MariaDB, WordPress, Nginx) to communicate with each other.
 - Uses the bridge driver, which is the default way to connect containers.
 
 ###  Project Structure Rationale
