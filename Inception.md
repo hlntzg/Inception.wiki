@@ -90,9 +90,6 @@ docker network inspect <network_name>
 
 ###  NGINX Running & Secure
 ```bash
-docker-compose ps nginx
-```
-```bash
 docker exec -it nginx netstat -tlnp
 ```
 ```bash
