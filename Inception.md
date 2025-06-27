@@ -240,7 +240,8 @@ SHOW GRANTS FOR '<user>'@'%';
 - Reboot VM
 - Run:
 ```bash
-make
+docker-compose up --build
+OR make
 ```
 - Revisit site and confirm changes are still there
 
